@@ -744,6 +744,8 @@
                 let lieuLower = m.lieu.toLowerCase();
                 let isHome = lieuLower.includes("cosec") || lieuLower.includes("domicile");
                 let isEvent = m.equipe.toLowerCase().includes("evenement") || m.equipe.toLowerCase().includes("manifestation");
+                let trainingText = `${m.equipe} ${m.adversaire}`.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+                let isTraining = trainingText.includes("entrainement");
                 
                 let cardClass = "away", badgeClass = "type-away", badgeText = "<i class='fas fa-bus'></i> Extérieur";
                 let lieuAffichage = `Salle : ${m.lieu}`;
@@ -775,7 +777,7 @@
                                 </div>
                             </div>
                             <div>
-                                ${(!isEvent && (isHome || isWaiting)) ? `
+                                ${(!isEvent && !isTraining && (isHome || isWaiting)) ? `
                                 <div class="logistique-section">
                                     <div class="log-row"><span class="log-label"><i class="fas fa-user-shield"></i> Arbitre A</span><span class="log-value">${m.arbitreA}</span></div>
                                     <div class="log-row"><span class="log-label"><i class="fas fa-user-shield"></i> Arbitre B</span><span class="log-value">${m.arbitreB}</span></div>
