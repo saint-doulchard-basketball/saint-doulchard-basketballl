@@ -625,6 +625,12 @@ img {
     transform-origin: center;
 }
 
+.news-pdf-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
 
 .news-slider-btn {
     position: absolute;
@@ -737,6 +743,14 @@ img {
 ========================================= */
 .event-thumb {
     display: block;
+}
+
+.event-pdf-link {
+    display: block;
+}
+
+.event-pdf-link img {
+    object-fit: contain;
 }
 
 /* Pour les affiches événements, on évite le rognage */

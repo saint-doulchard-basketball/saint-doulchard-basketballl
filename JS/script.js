@@ -143,6 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const welcomePopupClose = document.getElementById('welcome-popup-close');
 
     if (welcomePopup && welcomePopupClose) {
+        const popupStorageKey = 'tombolaPopupShown';
         const popupEndDate = welcomePopup.dataset.endDate;
         let isPopupExpired = false;
 
@@ -170,10 +171,10 @@ document.addEventListener('DOMContentLoaded', () => {
             welcomePopup.setAttribute('aria-hidden', 'true');
         } else {
             // Optionnel : on peut utiliser sessionStorage pour ne l'afficher qu'une fois par session de navigation
-            if (!sessionStorage.getItem('welcomePopupShown')) {
+            if (!sessionStorage.getItem(popupStorageKey)) {
                 welcomePopup.setAttribute('aria-hidden', 'false');
                 document.body.style.overflow = 'hidden';
-                sessionStorage.setItem('welcomePopupShown', 'true');
+                sessionStorage.setItem(popupStorageKey, 'true');
             }
 
             const closeWelcomePopup = () => {
